@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phase 1 - Problem Definition</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: #222; font-size: 11pt; line-height: 1.5; }
+  .header { background: #1f3b5a; color: #fff; padding: 18px 22px; border-radius: 6px; margin-bottom: 18px; }
+  .header h1 { margin: 0; font-size: 22pt; }
+  .header p { margin: 4px 0 0; font-size: 12pt; opacity: .9; }
+  h2 { color: #1f3b5a; border-bottom: 2px solid #1f3b5a; padding-bottom: 3px; margin: 22px 0 10px; font-size: 14pt; }
+  table { width: 100%; border-collapse: collapse; margin-bottom: 8px; page-break-inside: avoid; }
+  .note, h2 { page-break-inside: avoid; page-break-after: avoid; }
+  td, th { border: 1px solid #c8d1db; padding: 7px 10px; vertical-align: top; text-align: left; }
+  .info td:first-child { background: #eef3f8; font-weight: 600; width: 30%; color: #1f3b5a; }
+  th { background: #1f3b5a; color: #fff; }
+  tr:nth-child(even) .zebra { background: #f7f9fb; }
+  a { color: #1a5fb4; word-break: break-all; }
+  ol, ul { margin: 6px 0; padding-left: 22px; }
+  li { margin-bottom: 3px; }
+  .tag { display: inline-block; background: #e3ecf5; color: #1f3b5a; border-radius: 4px; padding: 1px 8px; margin: 2px 4px 2px 0; font-weight: 600; }
+  .note { background: #fff6e5; border-left: 4px solid #f0a020; padding: 8px 12px; margin-top: 8px; }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Telco Customer Churn Analysis &amp; Prediction</h1>
+  <p>Phase 1: Problem Definition</p>
+</div>
+
+<h2>1. Project Information</h2>
+<table class="info">
+  <tr><td>Title</td><td>Telco Customer Churn Analysis &amp; Prediction</td></tr>
+  <tr><td>Business Sector</td><td>Telecommunications</td></tr>
+  <tr><td>Machine Learning Topic</td><td>Classification (binary: Churn = Yes / No)</td></tr>
+  <tr><td>Machine Learning Techniques</td><td>
+    <span class="tag">1. Logistic Regression</span>
+    <span class="tag">2. Decision Tree</span>
+    <span class="tag">3. Random Forest</span></td></tr>
+  <tr><td>Project Dataset Link</td><td><a href="https://www.kaggle.com/datasets/blastchar/telco-customer-churn">https://www.kaggle.com/datasets/blastchar/telco-customer-churn</a></td></tr>
+  <tr><td>Github Link</td><td><a href="https://github.com/jasmenhalem/telco-customer-churn-">https://github.com/jasmenhalem/telco-customer-churn-</a></td></tr>
+</table>
+
+<h2>2. Problem Description</h2>
+<p>Customer churn (customers leaving the company) is one of the most expensive problems in the
+telecom industry, because acquiring a new customer costs far more than keeping an existing one.
+The company is losing a large share of its customers and monthly revenue, but it does not know
+<b>who</b> is likely to leave or <b>why</b>.</p>
+<p>This project aims to:</p>
+<ol>
+  <li>Analyze customer data to discover the main factors that drive churn
+      (contract type, tenure, charges, services, payment method, etc.).</li>
+  <li>Build an interactive Power BI dashboard that tracks churn KPIs for management.</li>
+  <li>Build and compare machine learning models that predict whether a customer will churn,
+      so the retention team can target at-risk customers with offers before they leave.</li>
+</ol>
+
+<h2>3. Project Dataset Description</h2>
+<table class="info">
+  <tr><td>Source</td><td>IBM sample dataset, published on Kaggle</td></tr>
+  <tr><td>Size</td><td>7,043 rows (customers) &times; 21 columns</td></tr>
+  <tr><td>Target Variable</td><td><b>Churn</b> (Yes / No): whether the customer left within the last month</td></tr>
+</table>
+
+<table>
+  <tr><th style="width:24%">Feature Group</th><th>Columns</th></tr>
+  <tr><td class="zebra"><b>Demographics</b></td><td class="zebra">gender, SeniorCitizen, Partner, Dependents</td></tr>
+  <tr><td class="zebra"><b>Account Info</b></td><td class="zebra">customerID, tenure (months with the company), Contract, PaperlessBilling, PaymentMethod, MonthlyCharges, TotalCharges</td></tr>
+  <tr><td class="zebra"><b>Services</b></td><td class="zebra">PhoneService, MultipleLines, InternetService, OnlineSecurity, OnlineBackup, DeviceProtection, TechSupport, StreamingTV, StreamingMovies</td></tr>
+</table>
+
+<div class="note"><b>Known data quality issues:</b>
+<ul>
+  <li><b>TotalCharges</b> is stored as text and has 11 blank values (new customers with tenure = 0).</li>
+  <li><b>SeniorCitizen</b> is encoded as 0/1, while the other categorical columns use Yes/No.</li>
+  <li>The target is <b>imbalanced</b>: about 26.5% churn vs 73.5% no churn.</li>
+</ul></div>
+
+<h2>4. Analysis Questions</h2>
+<ol>
+  <li>What is the overall churn rate, and how much monthly revenue is lost to churn?</li>
+  <li>Does contract type (month-to-month / one year / two year) affect churn?</li>
+  <li>Are new customers (low tenure) more likely to churn than long-term customers?</li>
+  <li>Do customers with higher monthly charges churn more?</li>
+  <li>Which payment method has the highest churn rate?</li>
+  <li>Does the internet service type (DSL / Fiber optic) affect churn?</li>
+  <li>Do add-on services (Online Security, Tech Support) reduce churn?</li>
+  <li>Do demographics (senior citizens, partner, dependents) affect churn?</li>
+</ol>
+
+</body>
+</html>
